@@ -1,33 +1,14 @@
 class Solution {
-    static class Info implements Comparable<Info>{  
-        int start;
-        int end;
-
-        public Info(int start, int end){
-            this.start = start;
-            this.end = end;
-        }
-
-        @Override
-        public int compareTo(Info f2){
-            return this.end - f2.end;
-        }
-    }
     public int eraseOverlapIntervals(int[][] intervals) {
-        PriorityQueue<Info> pq = new PriorityQueue<>();
-
-        for(int i=0; i<intervals.length; i++){
-            pq.add(new Info(intervals[i][0], intervals[i][1]));
-        }
+        Arrays.sort(intervals, (a, b) -> a[1] - b[1]);
 
         int maxact = 0;
-        Info first = pq.poll();
-        int lastend = first.end;
+        int lastend = intervals[0][1];
 
-        while(!pq.isEmpty()){
-            Info curr = pq.poll();
-            if(curr.start >= lastend){
-                lastend = curr.end;
+        for(int i=1; i<intervals.length; i++){
+            int start = intervals[i][0];
+            if(start >= lastend){
+                lastend = intervals[i][1];
             }else{
                 maxact++;
             }
