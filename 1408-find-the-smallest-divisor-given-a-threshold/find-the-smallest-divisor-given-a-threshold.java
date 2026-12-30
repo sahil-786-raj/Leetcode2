@@ -3,11 +3,7 @@ class Solution {
         int ans = 0;
 
         for(int i=0; i<nums.length; i++){
-            double num = (double) nums[i] / midthres;
-
-            int newnum = (int)Math.ceil(num);
-
-            ans += newnum;
+            ans += (nums[i] + midthres - 1) / midthres;
         }
         return ans;
     }
