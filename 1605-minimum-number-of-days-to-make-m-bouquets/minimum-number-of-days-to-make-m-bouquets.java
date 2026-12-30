@@ -1,19 +1,20 @@
 class Solution {
     public static boolean findminday(int[] bloomDay, int middy, int m, int k){
         int count = 0;
+        int bouquets = 0;
         for(int i=0; i<bloomDay.length; i++){
             if(bloomDay[i] <= middy){
                 count++;
+
+                if(count == k) {
+                    bouquets++;
+                    count = 0;
+                }
             }else{
                 count = 0;
             }
 
-            if(count == k){
-                m--;
-                count = 0;
-            }
-
-            if(m == 0){
+            if(bouquets >= m) {
                 return true;
             }
         }
