@@ -2,9 +2,8 @@ class Solution {
     public static long findbananasperhour(int[] piles, int midbanana){
         long reqhr = 0;
         for(int i=0; i<piles.length; i++){
-            reqhr += (piles[i] + midbanana - 1) / midbanana;
-            // double num = (double) piles[i] / midbanana;
-            // reqhr += (int)Math.ceil(num);
+            double num = (double) piles[i] / midbanana;
+            reqhr += (long)Math.ceil(num);
         }
         return reqhr;
     }
